@@ -1,21 +1,19 @@
 package robotics;
 
-public final class Robot {
-    private static final int ROUND_COST = 20;
+public class Robot {
+    private String name;
+    private int battery;
+    private boolean inspected;
     private static int totalRobots = 0;
 
-    private String name;
-    private int batteryLevel;
-    private boolean inspected;
-
     public Robot() {
-        this("Pioneer", 100, false);
+        this("Aru", 60, false);
     }
 
-    public Robot(String name, int batteryLevel, boolean inspected) {
-        this.setName(name);
-        this.setBatteryLevel(batteryLevel);
-        this.setInspected(inspected);
+    public Robot(String name, int battery, boolean inspected) {
+        this.name = name;
+        setBattery(battery);
+        this.inspected = inspected;
         totalRobots++;
     }
 
@@ -24,21 +22,17 @@ public final class Robot {
     }
 
     public void setName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Robot name cannot be empty.");
-        }
-        this.name = name.trim();
+        this.name = name;
     }
 
-    public int getBatteryLevel() {
-        return batteryLevel;
+    public int getBattery() {
+        return battery;
     }
 
-    public void setBatteryLevel(int batteryLevel) {
-        if (batteryLevel < 0 || batteryLevel > 100) {
-            throw new IllegalArgumentException("Battery level must be between 0 and 100.");
+    public void setBattery(int battery) {
+        if (battery >= 0 && battery <= 100) {
+            this.battery = battery;
         }
-        this.batteryLevel = batteryLevel;
     }
 
     public boolean isInspected() {
@@ -50,14 +44,13 @@ public final class Robot {
     }
 
     public boolean isReady() {
-        return inspected && batteryLevel >= ROUND_COST;
+        return inspected && battery >= 20;
     }
 
     public void runRound() {
-        if (!isReady()) {
-            throw new IllegalStateException("This robot is not ready for a round.");
+        if (isReady()) {
+            battery -= 20;
         }
-        this.batteryLevel -= ROUND_COST;
     }
 
     public static int getTotalRobots() {

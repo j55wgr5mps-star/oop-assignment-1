@@ -1,18 +1,18 @@
 package robotics;
 
-public final class PracticeRound {
+public class PracticeRound {
     private String name;
-    private double pointsPerHit;
     private int hits;
+    private double pointsPerHit;
 
     public PracticeRound() {
-        this("Target practice", 2.5, 0);
+        this("Target practice", 0, 2.5);
     }
 
-    public PracticeRound(String name, double pointsPerHit, int hits) {
-        this.setName(name);
-        this.setPointsPerHit(pointsPerHit);
-        this.setHits(hits);
+    public PracticeRound(String name, int hits, double pointsPerHit) {
+        this.name = name;
+        this.hits = hits;
+        this.pointsPerHit = pointsPerHit;
     }
 
     public String getName() {
@@ -20,21 +20,7 @@ public final class PracticeRound {
     }
 
     public void setName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Round name cannot be empty.");
-        }
-        this.name = name.trim();
-    }
-
-    public double getPointsPerHit() {
-        return pointsPerHit;
-    }
-
-    public void setPointsPerHit(double pointsPerHit) {
-        if (!Double.isFinite(pointsPerHit) || pointsPerHit <= 0) {
-            throw new IllegalArgumentException("Points per hit must be a positive number.");
-        }
-        this.pointsPerHit = pointsPerHit;
+        this.name = name;
     }
 
     public int getHits() {
@@ -42,14 +28,19 @@ public final class PracticeRound {
     }
 
     public void setHits(int hits) {
-        if (hits < 0) {
-            throw new IllegalArgumentException("Hit count cannot be negative.");
-        }
         this.hits = hits;
     }
 
+    public double getPointsPerHit() {
+        return pointsPerHit;
+    }
+
+    public void setPointsPerHit(double pointsPerHit) {
+        this.pointsPerHit = pointsPerHit;
+    }
+
     public void recordHit() {
-        this.hits++;
+        hits++;
     }
 
     public double calculateScore() {

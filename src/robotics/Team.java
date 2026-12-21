@@ -1,20 +1,18 @@
 package robotics;
 
-public final class Team {
-    private static final int MIN_MEMBERS = 2;
-
+public class Team {
     private String name;
     private String city;
-    private int memberCount;
+    private int members;
 
     public Team() {
         this("Orbit", "Astana", 1);
     }
 
-    public Team(String name, String city, int memberCount) {
-        this.setName(name);
-        this.setCity(city);
-        this.setMemberCount(memberCount);
+    public Team(String name, String city, int members) {
+        this.name = name;
+        this.city = city;
+        this.members = members;
     }
 
     public String getName() {
@@ -22,10 +20,7 @@ public final class Team {
     }
 
     public void setName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Team name cannot be empty.");
-        }
-        this.name = name.trim();
+        this.name = name;
     }
 
     public String getCity() {
@@ -33,41 +28,22 @@ public final class Team {
     }
 
     public void setCity(String city) {
-        if (city == null || city.trim().isEmpty()) {
-            throw new IllegalArgumentException("City cannot be empty.");
-        }
-        this.city = city.trim();
+        this.city = city;
     }
 
-    public int getMemberCount() {
-        return memberCount;
+    public int getMembers() {
+        return members;
     }
 
-    public void setMemberCount(int memberCount) {
-        if (memberCount < 0) {
-            throw new IllegalArgumentException("Member count cannot be negative.");
-        }
-        this.memberCount = memberCount;
+    public void setMembers(int members) {
+        this.members = members;
     }
 
     public void addMember() {
-        this.memberCount++;
+        members++;
     }
 
     public boolean hasEnoughMembers() {
-        return memberCount >= MIN_MEMBERS;
-    }
-
-    // The array lists the robots in the team's order of preference.
-    public Robot selectRobot(Robot[] robots) {
-        if (!hasEnoughMembers()) {
-            return null;
-        }
-        for (Robot robot : robots) {
-            if (robot != null && robot.isReady()) {
-                return robot;
-            }
-        }
-        return null;
+        return members >= 2;
     }
 }
